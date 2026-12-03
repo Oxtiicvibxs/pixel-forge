@@ -1,3 +1,7 @@
+![PixelForge Banner](pixelforge-banner.jpg)
+
+
+
 # PixelForge :art:
 
 An instant-loading **browser pixel art & sprite animation studio** built with zero frameworks, zero login, and pure HTML5 Canvas.
