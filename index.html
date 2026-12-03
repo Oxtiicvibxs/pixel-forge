@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelForge — Browser Pixel Art &amp; Sprite Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>PixelForge</h1>
+        <p class="subtitle">Instant Pixel Art &amp; Sprite Studio</p>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <label class="select-group" for="canvas-size">
+        <span>Grid</span>
+        <select id="canvas-size" aria-label="Canvas size">
+          <option value="16" selected>16 &times; 16</option>
+          <option value="24">24 &times; 24</option>
+          <option value="32">32 &times; 32</option>
+        </select>
+      </label>
+
+      <div class="btn-group">
+        <button id="btn-grid" class="btn active" title="Toggle gridlines (H)">Grid</button>
+        <button id="btn-mirror-x" class="btn" title="Horizontal symmetry (X)">Mirror X</button>
+        <button id="btn-mirror-y" class="btn" title="Vertical symmetry (Y)">Mirror Y</button>
+      </div>
+
+      <div class="btn-group">
+        <button id="btn-undo" class="btn" title="Undo (Ctrl+Z)">Undo</button>
+        <button id="btn-redo" class="btn" title="Redo (Ctrl+Y)">Redo</button>
+        <button id="btn-clear" class="btn btn-danger" title="Clear current frame">Clear</button>
+      </div>
+
+      <div class="btn-group">
+        <button id="btn-preset" class="btn" title="Load animated starter sprite">Demo Sprite</button>
+        <button id="btn-export-png" class="btn btn-primary" title="Download current frame as PNG">Export PNG</button>
+        <button id="btn-export-sheet" class="btn btn-accent" title="Download all frames as a sprite sheet">Sprite Sheet</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel tools-panel">
+      <section class="panel-section">
+        <h2>Tools</h2>
+        <div class="tool-grid" role="radiogroup" aria-label="Drawing tools">
+          <button class="tool-btn active" data-tool="pencil" title="Pencil (B)">
+            <span class="tool-icon">&#9998;</span>
+            <span>Pencil</span>
+            <kbd>B</kbd>
+          </button>
+          <button class="tool-btn" data-tool="eraser" title="Eraser (E)">
+            <span class="tool-icon">&#9003;</span>
+            <span>Eraser</span>
+            <kbd>E</kbd>
+          </button>
+          <button class="tool-btn" data-tool="fill" title="Fill Bucket (G)">
+            <span class="tool-icon">&#9724;</span>
+            <span>Fill</span>
+            <kbd>G</kbd>
+          </button>
+          <button class="tool-btn" data-tool="eyedropper" title="Eyedropper (I)">
+            <span class="tool-icon">&#9678;</span>
+            <span>Pick</span>
+            <kbd>I</kbd>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <h2>Active Color</h2>
+        <div class="color-picker-row">
+          <input type="color" id="color-input" value="#38bdf8" aria-label="Pick active color" />
+          <input type="text" id="hex-input" value="#38BDF8" maxlength="7" aria-label="Hex color code" />
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-header">
+          <h2>Palette</h2>
+          <select id="palette-select" aria-label="Select color palette">
+            <option value="pico8" selected>PICO-8 Classic</option>
+            <option value="neon">Neon Arcade</option>
+            <option value="cozy">Cozy Dawn</option>
+            <option value="forest">Forest Moss</option>
+          </select>
+        </div>
+        <div id="palette-swatches" class="swatch-grid"></div>
+      </section>
+    </aside>
+
+    <section class="stage-panel" aria-label="Drawing canvas">
+      <div class="canvas-shell">
+        <canvas id="editor-canvas" width="512" height="512"></canvas>
+      </div>
+      <div class="status-bar">
+        <span id="cursor-coords">X: 0, Y: 0</span>
+        <span id="frame-status">Frame 1 / 1</span>
+        <span id="symmetry-status">Symmetry: Off</span>
+      </div>
+    </section>
+
+    <aside class="panel preview-panel">
+      <section class="panel-section">
+        <div class="section-header">
+          <h2>Live Preview</h2>
+          <button id="btn-play" class="btn btn-sm active">Pause</button>
+        </div>
+        <div class="preview-box">
+          <canvas id="preview-canvas" width="160" height="160"></canvas>
+        </div>
+        <label class="slider-row" for="fps-slider">
+          <span>Speed</span>
+          <input type="range" id="fps-slider" min="1" max="16" value="4" />
+          <span id="fps-label">4 FPS</span>
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="onion-skin" checked />
+          <span>Onion Skin (previous frame)</span>
+        </label>
+      </section>
+
+      <section class="panel-section frames-section">
+        <div class="section-header">
+          <h2>Frames</h2>
+          <div class="btn-group">
+            <button id="btn-add-frame" class="btn btn-sm" title="Add blank frame">+ New</button>
+            <button id="btn-dup-frame" class="btn btn-sm" title="Duplicate current frame">Dup</button>
+            <button id="btn-del-frame" class="btn btn-sm btn-danger" title="Delete current frame">Del</button>
+          </div>
+        </div>
+        <div id="frame-list" class="frame-list"></div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
